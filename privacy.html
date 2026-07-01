@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad — Traza Palabra</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0D0D14; --surface: #13131E;
+            --accent: #8B6BFF; --accent-light: #A98DFF;
+            --white: #F0EFF8; --muted: rgba(240,239,248,0.55);
+            --border: rgba(240,239,248,0.08);
+        }
+        body {
+            background: var(--bg); color: var(--white);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7; padding: 40px 24px 80px;
+        }
+        .wrap { max-width: 700px; margin: 0 auto; }
+
+        .back {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--accent-light); text-decoration: none;
+            font-size: 14px; font-weight: 600;
+            margin-bottom: 40px;
+            transition: opacity .2s;
+        }
+        .back:hover { opacity: .75; }
+
+        h1 {
+            font-size: clamp(28px,5vw,40px);
+            font-weight: 900; letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .date { font-size: 13px; color: var(--muted); margin-bottom: 48px; }
+
+        h2 {
+            font-size: 17px; font-weight: 800;
+            color: var(--accent-light);
+            margin: 36px 0 12px;
+            padding-left: 14px;
+            border-left: 3px solid var(--accent);
+        }
+        p { font-size: 15px; color: rgba(240,239,248,.68); line-height: 1.8; margin-bottom: 12px; }
+        ul { padding-left: 20px; margin: 8px 0 12px; }
+        li { font-size: 15px; color: rgba(240,239,248,.68); line-height: 1.8; margin-bottom: 6px; }
+        a { color: var(--accent-light); }
+        strong { color: var(--white); font-weight: 700; }
+
+        footer {
+            margin-top: 64px; padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+        }
+        .foot-brand { font-size: 14px; font-weight: 800; color: var(--white); }
+        .foot-copy { font-size: 12px; color: var(--muted); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <a href="index.html" class="back">← Volver a Traza Palabra</a>
+
+    <h1>Política de Privacidad</h1>
+    <p class="date">Última actualización: junio de 2026</p>
+
+    <p>Esta Política de Privacidad describe cómo <strong>Traza Palabra</strong> ("la app", "nosotros") gestiona la información de sus usuarios cuando utilizas nuestra aplicación disponible en App Store. Al descargar o usar la app, aceptas los términos descritos en este documento.</p>
+
+    <h2>1. Datos que recopilamos</h2>
+    <p>Traza Palabra <strong>no recopila ni almacena ningún dato personal identificable</strong>. No existe sistema de registro de usuarios y no solicitamos nombre, correo electrónico, número de teléfono ni ningún otro dato de identificación.</p>
+    <p>El progreso del juego (niveles completados, estrellas acumuladas, preferencias y configuración) se guarda <strong>exclusivamente en tu dispositivo</strong> mediante almacenamiento local (<code>UserDefaults</code>). Estos datos no se transmiten a ningún servidor externo.</p>
+
+    <h2>2. Publicidad — Google AdMob</h2>
+    <p>La app muestra publicidad a través de <strong>Google AdMob</strong> como modelo para mantenerse gratuita. De acuerdo con la solicitud de permiso de App Tracking Transparency (ATT) que iOS presenta al usuario, AdMob puede recopilar:</p>
+    <ul>
+        <li>Identificador publicitario del dispositivo (IDFA), únicamente si el usuario otorgó permiso de seguimiento</li>
+        <li>Datos de interacción con anuncios (impresiones y clics) de forma anónima</li>
+        <li>Dirección IP de manera temporal, exclusivamente para la entrega técnica del anuncio</li>
+    </ul>
+    <p>Si rechazas el permiso de seguimiento, seguirás viendo anuncios pero estos no estarán personalizados según tu perfil. Puedes modificar esta preferencia en cualquier momento desde <strong>Ajustes → Privacidad y seguridad → Seguimiento</strong>.</p>
+    <p>Para más información sobre cómo Google gestiona estos datos, consulta su política de privacidad: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+
+    <h2>3. Permisos del dispositivo</h2>
+    <p>La app solicita únicamente el siguiente permiso del sistema:</p>
+    <ul>
+        <li><strong>Seguimiento de publicidad (ATT — App Tracking Transparency):</strong> presentado por iOS al primer inicio de la app. Permite a Google AdMob mostrar anuncios personalizados. Su aceptación es completamente opcional y la app funciona con normalidad si se rechaza.</li>
+    </ul>
+    <p>Traza Palabra <strong>no</strong> solicita acceso a cámara, micrófono, contactos, ubicación, fotos ni ningún otro permiso del sistema operativo.</p>
+
+    <h2>4. Privacidad de menores</h2>
+    <p>Traza Palabra está diseñada para ser apta para todas las edades. No recopilamos intencionalmente información de niños menores de 13 años. Si tienes conocimiento de que un menor ha proporcionado de alguna manera datos personales a través de la app, contáctanos de inmediato para que podamos tomar las medidas necesarias.</p>
+
+    <h2>5. Transferencias internacionales de datos</h2>
+    <p>Los datos anonimizados de publicidad gestionados por Google AdMob pueden procesarse en servidores ubicados fuera de tu país de residencia. Google cumple con los marcos legales de protección de datos aplicables, incluyendo el RGPD para usuarios europeos.</p>
+
+    <h2>6. Eliminación de datos</h2>
+    <p>Como Traza Palabra no almacena ningún dato personal en servidores propios, no existe cuenta que eliminar. Todos los datos del juego (progreso, estrellas, configuración) se guardan únicamente en tu dispositivo y se eliminan automáticamente al desinstalar la app.</p>
+    <p>Para datos gestionados por Google AdMob (identificador publicitario), puedes consultar y gestionar tus preferencias directamente en: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+
+    <h2>7. Cambios en esta política</h2>
+    <p>Podemos actualizar esta Política de Privacidad de forma ocasional para reflejar cambios en la app o en la legislación aplicable. Publicaremos la versión actualizada en esta página, indicando la nueva fecha al inicio del documento. Te recomendamos revisarla periódicamente.</p>
+
+    <h2>8. Contacto</h2>
+    <p>Si tienes preguntas, dudas o solicitudes relacionadas con esta Política de Privacidad, puedes contactarnos en:</p>
+    <p><strong>Email:</strong> <a href="mailto:soporte.trazapalabra@gmail.com">soporte.trazapalabra@gmail.com</a></p>
+
+    <footer>
+        <span class="foot-brand">Traza Palabra</span>
+        <span class="foot-copy">© 2026 Traza Palabra. Todos los derechos reservados.</span>
+    </footer>
+</div>
+</body>
+</html>

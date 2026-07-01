@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traza Palabra — Juego de palabras en español</title>
+    <meta name="description" content="Traza letras, forma palabras y amplía tu vocabulario en español. Miles de niveles, 10 modos temáticos. Gratis en App Store.">
+    <meta property="og:title" content="Traza Palabra">
+    <meta property="og:description" content="Descubre palabras · Ejercita tu mente">
+    <meta property="og:type" content="website">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:           #0D0D14;
+            --surface:      #13131E;
+            --surface2:     #1A1A28;
+            --accent:       #8B6BFF;
+            --accent-light: #A98DFF;
+            --accent-glow:  rgba(139,107,255,0.18);
+            --white:        #F0EFF8;
+            --muted:        rgba(240,239,248,0.50);
+            --border:       rgba(240,239,248,0.08);
+            --r:            20px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─────────────────────────────── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 40px;
+            background: rgba(13,13,20,0.80);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--white);
+        }
+        .nav-logo-mark {
+            width: 34px; height: 34px;
+            background: linear-gradient(135deg,#A98DFF,#6B4FCC);
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-logo-mark svg { width: 20px; height: 20px; }
+        .nav-wordmark { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+        .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+        .nav-links a {
+            color: var(--muted); text-decoration: none; font-size: 14px;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+        }
+
+        /* ─── HERO ────────────────────────────── */
+        #hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative; overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute; top: 0; left: 50%;
+            transform: translate(-50%,-30%);
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(139,107,255,.22) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-icon {
+            width: 148px; height: 148px;
+            margin-bottom: 32px;
+            filter: drop-shadow(0 12px 40px rgba(139,107,255,.5));
+            position: relative; z-index: 1;
+        }
+        h1.hero-title {
+            font-size: clamp(44px,9vw,80px);
+            font-weight: 900; letter-spacing: -3px; line-height: 1.0;
+            background: linear-gradient(135deg,#fff 30%,var(--accent-light) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px; position: relative; z-index: 1;
+        }
+        .hero-desc {
+            font-size: clamp(16px,2.5vw,20px);
+            color: var(--muted);
+            margin-bottom: 8px; position: relative; z-index: 1;
+        }
+        .hero-tag {
+            font-size: 13px; font-weight: 700;
+            color: var(--accent-light);
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 40px; position: relative; z-index: 1;
+        }
+        .btn-download {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--white); color: #0D0D14;
+            padding: 15px 30px; border-radius: 16px;
+            text-decoration: none; font-weight: 800; font-size: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,.35);
+            transition: transform .2s, box-shadow .2s;
+            position: relative; z-index: 1;
+            margin-bottom: 12px;
+        }
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 50px rgba(0,0,0,.45);
+        }
+        .btn-download svg { width: 22px; height: 22px; }
+        .hero-note { font-size: 13px; color: var(--muted); position: relative; z-index: 1; }
+
+        /* ─── SECTION LABELS ──────────────────── */
+        .sec-eyebrow {
+            text-align: center;
+            font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .sec-title {
+            text-align: center;
+            font-size: clamp(26px,5vw,42px);
+            font-weight: 900; letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+        .sec-sub {
+            text-align: center;
+            font-size: 16px; color: var(--muted); max-width: 500px;
+            margin: 0 auto 56px;
+        }
+
+        /* ─── SCREENSHOTS ─────────────────────── */
+        #screenshots { padding: 96px 24px; overflow: hidden; }
+
+        .phones-row {
+            display: flex; justify-content: center; align-items: flex-end;
+            gap: 18px; flex-wrap: nowrap;
+        }
+
+        /* ── Phone shell ── */
+        .phone {
+            width: 195px; flex-shrink: 0;
+            background: #0A0A10;
+            border-radius: 42px;
+            border: 2px solid rgba(255,255,255,.10);
+            overflow: hidden;
+            box-shadow:
+                0 30px 70px rgba(0,0,0,.6),
+                0 0 0 1px rgba(255,255,255,.05),
+                inset 0 0 0 1px rgba(255,255,255,.04);
+            transition: transform .3s;
+        }
+        .phone:hover { transform: translateY(-8px); }
+        .phone.hero-phone {
+            transform: scale(1.09);
+            border-color: rgba(139,107,255,.45);
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.6),
+                0 0 50px rgba(139,107,255,.18),
+                0 0 0 1px rgba(255,255,255,.07),
+                inset 0 0 0 1px rgba(255,255,255,.04);
+            z-index: 2;
+        }
+        .phone.hero-phone:hover { transform: scale(1.09) translateY(-8px); }
+
+        /* Status bar */
+        .phone-status {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 6px 16px 0;
+            background: #0A0A10;
+            font-size: 7.5px; font-weight: 700;
+            color: rgba(240,239,248,.75);
+            letter-spacing: .2px;
+        }
+        .ps-icons { display: flex; align-items: center; gap: 3px; }
+
+        /* Dynamic island */
+        .phone-island {
+            height: 22px; background: #0A0A10;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .phone-island::after {
+            content: '';
+            width: 72px; height: 22px;
+            background: #000;
+            border-radius: 0 0 18px 18px;
+        }
+
+        /* Content area */
+        .phone-body {
+            padding: 10px 10px 14px;
+            background: #0D0D16;
+            min-height: 330px;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px;
+        }
+
+        /* Home bar */
+        .phone-home {
+            height: 22px; background: #0A0A10;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .phone-home::after {
+            content: ''; width: 50px; height: 4px;
+            background: rgba(255,255,255,.22); border-radius: 3px;
+        }
+
+        /* ── Screen 1: mode list ── */
+        .sl-header {
+            width: 100%; display: flex; align-items: center;
+            justify-content: space-between; margin-bottom: 4px;
+        }
+        .sl-title { font-size: 12px; font-weight: 900; color: var(--white); }
+        .sl-stars {
+            font-size: 8px; font-weight: 800;
+            color: var(--accent-light); background: var(--accent-glow);
+            border: 1px solid rgba(139,107,255,.3);
+            border-radius: 100px; padding: 2px 7px;
+        }
+        .mode-item {
+            width: 100%; display: flex; align-items: center;
+            gap: 7px; padding: 7px 8px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 10px;
+        }
+        .mode-item.locked { opacity: .45; }
+        .mi-icon {
+            width: 26px; height: 26px; border-radius: 8px;
+            background: var(--accent-glow);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; flex-shrink: 0;
+        }
+        .mi-info { flex: 1; min-width: 0; }
+        .mi-name { font-size: 9px; font-weight: 700; color: var(--white); }
+        .mi-sub  { font-size: 7.5px; color: var(--muted); margin-top: 1px; }
+        .mi-prog { height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: 4px; }
+        .mi-fill { height: 3px; background: var(--accent); border-radius: 2px; }
+        .mi-lock { font-size: 10px; }
+
+        /* ── Screen 2: game circle ── */
+        .sg-hud {
+            width: 100%; display: flex;
+            justify-content: space-between; align-items: center;
+            padding: 0 2px;
+        }
+        .hud-chip {
+            font-size: 8px; font-weight: 800;
+            color: var(--accent-light);
+            background: var(--accent-glow);
+            border: 1px solid rgba(139,107,255,.3);
+            border-radius: 100px; padding: 3px 8px;
+        }
+        .sg-mode-label {
+            font-size: 7.5px; font-weight: 700; color: var(--muted);
+            letter-spacing: .5px; text-transform: uppercase;
+        }
+        .sg-word { display: flex; gap: 5px; margin-top: 2px; }
+        .letter-box {
+            width: 22px; height: 22px;
+            border-radius: 6px;
+            border: 1.5px solid rgba(139,107,255,.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: 900; color: rgba(240,239,248,.25);
+        }
+        .letter-box.on {
+            background: rgba(139,107,255,.22);
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+        /* Caja de pista — mostrada ANTES del círculo */
+        .sg-pista-box {
+            width: 100%;
+            background: rgba(139,107,255,.08);
+            border: 1px solid rgba(139,107,255,.2);
+            border-radius: 8px;
+            padding: 6px 9px;
+            display: flex; flex-direction: column; gap: 3px;
+        }
+        .sg-pista-chip {
+            font-size: 6.5px; font-weight: 900; letter-spacing: 1.2px;
+            text-transform: uppercase; color: var(--accent-light);
+        }
+        .sg-pista-text {
+            font-size: 8px; color: rgba(240,239,248,.78);
+            line-height: 1.55; font-style: italic;
+        }
+
+        /* ── Screen 3: result ── */
+        .sv-topbar {
+            width: 100%; display: flex;
+            align-items: center; justify-content: space-between;
+        }
+        .sv-stars { display: flex; gap: 3px; font-size: 14px; }
+        .sv-check {
+            font-size: 8px; font-weight: 800; color: #4ADE80;
+            background: rgba(74,222,128,.12);
+            border: 1px solid rgba(74,222,128,.3);
+            border-radius: 100px; padding: 2px 8px;
+        }
+        .sv-word {
+            font-size: 22px; font-weight: 900; color: var(--accent-light);
+            align-self: flex-start; letter-spacing: -0.5px;
+        }
+        .sv-tag {
+            align-self: flex-start;
+            font-size: 8px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase;
+            color: var(--accent-light); background: var(--accent-glow);
+            border-radius: 100px; padding: 3px 8px;
+        }
+        .sv-sep { width: 100%; height: 1px; background: var(--border); }
+        .sv-def {
+            font-size: 8.5px; color: rgba(240,239,248,.65);
+            line-height: 1.65; text-align: left; width: 100%;
+        }
+        .sv-def em { color: rgba(240,239,248,.4); font-style: italic; }
+        .sv-next {
+            width: 100%; padding: 8px 0;
+            background: var(--accent); border-radius: 8px;
+            font-size: 9px; font-weight: 800;
+            color: #fff; text-align: center;
+            margin-top: 4px;
+        }
+
+        /* ─── FEATURES ────────────────────────── */
+        #features { padding: 96px 24px; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px; max-width: 920px; margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 28px 24px;
+            transition: border-color .2s, transform .25s;
+        }
+        .feature-card:hover {
+            border-color: rgba(139,107,255,.4);
+            transform: translateY(-4px);
+        }
+        .f-icon { font-size: 30px; display: block; margin-bottom: 16px; }
+        .f-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+        .f-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+        /* ─── MODES ───────────────────────────── */
+        #modos { padding: 96px 24px; background: var(--surface); }
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px; max-width: 920px; margin: 0 auto;
+        }
+        .mode-card {
+            display: flex; align-items: center; gap: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px 16px;
+            transition: border-color .2s;
+        }
+        .mode-card:hover { border-color: rgba(139,107,255,.4); }
+        .mc-icon {
+            width: 38px; height: 38px; border-radius: 11px;
+            background: var(--accent-glow);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .mc-name { font-size: 13px; font-weight: 700; }
+        .mc-count { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+        /* ─── SUPPORT ─────────────────────────── */
+        #soporte {
+            padding: 96px 24px;
+            max-width: 640px; margin: 0 auto;
+            text-align: center;
+        }
+        .support-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 44px 36px; margin-top: 40px;
+        }
+        .support-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+        .support-box p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 28px; }
+        .btn-mail {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(139,107,255,.4);
+            color: var(--accent-light);
+            padding: 13px 26px; border-radius: 100px;
+            text-decoration: none; font-weight: 700; font-size: 15px;
+            transition: background .2s;
+        }
+        .btn-mail:hover { background: rgba(139,107,255,.28); }
+
+        /* ─── PRIVACY ─────────────────────────── */
+        #privacidad { padding: 96px 24px; background: var(--surface); }
+        .priv-body { max-width: 720px; margin: 0 auto; }
+        .priv-body h2 {
+            font-size: clamp(26px,4vw,38px);
+            font-weight: 900; letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .priv-date { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
+        .priv-body h3 {
+            font-size: 17px; font-weight: 800;
+            color: var(--accent-light);
+            margin: 36px 0 12px;
+        }
+        .priv-body p, .priv-body li {
+            font-size: 15px; color: rgba(240,239,248,.68);
+            line-height: 1.8;
+        }
+        .priv-body ul { padding-left: 20px; margin-top: 8px; }
+        .priv-body li { margin-bottom: 6px; }
+        .priv-body a { color: var(--accent-light); }
+        .priv-body strong { color: var(--white); font-weight: 700; }
+
+        /* ─── FOOTER ──────────────────────────── */
+        footer {
+            padding: 44px 24px;
+            border-top: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            align-items: center; gap: 20px;
+        }
+        .foot-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--white);
+        }
+        .foot-logo-mark {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg,#A98DFF,#6B4FCC);
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .foot-logo-mark svg { width: 18px; height: 18px; }
+        .foot-wordmark { font-size: 15px; font-weight: 800; }
+        .foot-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; justify-content: center; }
+        .foot-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+        .foot-links a:hover { color: var(--white); }
+        .foot-copy { font-size: 12px; color: rgba(240,239,248,.28); text-align: center; }
+
+        /* ─── DIVIDER ─────────────────────────── */
+        hr.div { border: none; height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+        /* ─── RESPONSIVE ──────────────────────── */
+        @media (max-width: 700px) {
+            nav { padding: 12px 20px; }
+            .nav-links li:not(:last-child) { display: none; }
+            .phones-row { gap: 10px; }
+            .phone { width: 150px; }
+            .phone.hero-phone { transform: scale(1.06); }
+        }
+        @media (max-width: 480px) {
+            .phones-row { overflow-x: auto; justify-content: flex-start; padding: 0 24px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+    <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                <circle cx="10" cy="3"  r="2.5" fill="white"/>
+                <circle cx="16.1" cy="6.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="16.1" cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="10" cy="17"  r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="3.9"  cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+        </div>
+        <span class="nav-wordmark">Traza Palabra</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#features">Características</a></li>
+        <li><a href="#modos">Modos</a></li>
+        <li><a href="#soporte">Soporte</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#" class="nav-cta">Descargar</a></li>
+    </ul>
+</nav>
+
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="hero">
+    <!--
+      App icon SVG — pentagon regular centrado en (74,78) con radio 46.
+      Nodos en el círculo (ángulo clockwise desde la cima):
+        T  0°  → (74, 32)
+        R 72°  → (118, 64)
+        A 144° → (101, 115)
+        Z 216° → (47, 115)
+        A 288° → (30, 64)
+      Bounding box con r_node=13: top=19, bottom=128, left=17, right=131
+      Centro visual: horizontal=74, vertical=(19+128)/2=73.5 ≈ centrado en 148px.
+    -->
+    <svg class="hero-icon" viewBox="0 0 148 148" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="ibg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#1C1530"/>
+                <stop offset="100%" stop-color="#0E0C18"/>
+            </linearGradient>
+            <linearGradient id="iacc" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#B89FFF"/>
+                <stop offset="100%" stop-color="#6B4FCC"/>
+            </linearGradient>
+        </defs>
+        <!-- Background -->
+        <rect width="148" height="148" rx="34" fill="url(#ibg)"/>
+        <!-- Ring centered at (74,78) -->
+        <circle cx="74" cy="78" r="46" stroke="rgba(139,107,255,0.22)" stroke-width="1.5" fill="none"/>
+        <!-- Trace path: T→R→A→Z→A→T -->
+        <polyline
+            points="74,32 118,64 101,115 47,115 30,64 74,32"
+            stroke="url(#iacc)" stroke-width="2.5" fill="none"
+            stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+        <!-- T — highlighted, top -->
+        <circle cx="74"  cy="32"  r="13" fill="url(#iacc)"/>
+        <text x="74"  y="32"  text-anchor="middle" dominant-baseline="central"
+              font-size="12" font-weight="900" fill="white" font-family="-apple-system,sans-serif">T</text>
+        <!-- R — top-right -->
+        <circle cx="118" cy="64"  r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
+        <text x="118" y="64"  text-anchor="middle" dominant-baseline="central"
+              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">R</text>
+        <!-- A — bottom-right -->
+        <circle cx="101" cy="115" r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
+        <text x="101" y="115" text-anchor="middle" dominant-baseline="central"
+              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">A</text>
+        <!-- Z — bottom-left -->
+        <circle cx="47"  cy="115" r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
+        <text x="47"  y="115" text-anchor="middle" dominant-baseline="central"
+              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">Z</text>
+        <!-- A — top-left -->
+        <circle cx="30"  cy="64"  r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
+        <text x="30"  y="64"  text-anchor="middle" dominant-baseline="central"
+              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">A</text>
+    </svg>
+
+    <h1 class="hero-title">Traza Palabra</h1>
+    <p class="hero-desc">Descubre palabras · Ejercita tu mente</p>
+    <p class="hero-tag">aprende &nbsp;·&nbsp; juega &nbsp;·&nbsp; descubre</p>
+
+    <a href="#" class="btn-download">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        Descargar en App Store
+    </a>
+    <p class="hero-note">Gratis &nbsp;·&nbsp; iOS 16+ &nbsp;·&nbsp; Sin suscripción</p>
+</section>
+
+
+<!-- ════════════ SCREENSHOTS ════════════ -->
+<section id="screenshots">
+    <p class="sec-eyebrow">El juego</p>
+    <h2 class="sec-title">Así se juega</h2>
+    <p class="sec-sub">La definición es tu pista. Traza las letras que forman esa palabra y, al acertarla, la conectas para siempre con su significado.</p>
+
+    <div class="phones-row">
+
+        <!-- ── Phone 1: selección de modos ── -->
+        <div class="phone">
+            <div class="phone-status">
+                <span>9:41</span>
+                <div class="ps-icons">
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="rgba(240,239,248,.8)">
+                        <rect x="0" y="5" width="2" height="3" rx=".5"/><rect x="2.5" y="3.5" width="2" height="4.5" rx=".5"/><rect x="5" y="2" width="2" height="6" rx=".5"/><rect x="7.5" y=".5" width="2" height="7.5" rx=".5"/>
+                    </svg>
+                    <svg width="10" height="8" viewBox="0 0 12 9" fill="rgba(240,239,248,.8)">
+                        <path d="M6 1.5C8.5 1.5 10.7 2.6 12 4.3L10.5 5.8C9.6 4.5 7.9 3.5 6 3.5S2.4 4.5 1.5 5.8L0 4.3C1.3 2.6 3.5 1.5 6 1.5zM6 4.5c1.4 0 2.7.6 3.6 1.5L8.1 7.5C7.5 6.9 6.8 6.5 6 6.5S4.5 6.9 3.9 7.5L2.4 6C3.3 5.1 4.6 4.5 6 4.5zM6 7.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
+                    </svg>
+                    <svg width="16" height="8" viewBox="0 0 22 11" fill="none">
+                        <rect x="0" y="1" width="18" height="9" rx="2.5" stroke="rgba(240,239,248,.8)" stroke-width="1"/>
+                        <rect x="1.5" y="2.5" width="13" height="6" rx="1.5" fill="rgba(240,239,248,.8)"/>
+                        <path d="M19.5 3.5v4c.8-.4 1.3-1.2 1.3-2s-.5-1.6-1.3-2z" fill="rgba(240,239,248,.5)"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="phone-island"></div>
+            <div class="phone-body">
+                <div class="sl-header">
+                    <span class="sl-title">Modos de juego</span>
+                    <span class="sl-stars">★ 1.240</span>
+                </div>
+                <!-- Diccionario -->
+                <div class="mode-item">
+                    <div class="mi-icon">📖</div>
+                    <div class="mi-info">
+                        <div class="mi-name">Diccionario</div>
+                        <div class="mi-sub">Pack 3 · 7/10</div>
+                        <div class="mi-prog"><div class="mi-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+                <!-- Videojuegos -->
+                <div class="mode-item">
+                    <div class="mi-icon">🎮</div>
+                    <div class="mi-info">
+                        <div class="mi-name">Videojuegos</div>
+                        <div class="mi-sub">Pack 1 · 2/10</div>
+                        <div class="mi-prog"><div class="mi-fill" style="width:20%"></div></div>
+                    </div>
+                </div>
+                <!-- Gastronomía -->
+                <div class="mode-item">
+                    <div class="mi-icon">🍴</div>
+                    <div class="mi-info">
+                        <div class="mi-name">Gastronomía</div>
+                        <div class="mi-sub">Pack 2 · 8/10</div>
+                        <div class="mi-prog"><div class="mi-fill" style="width:80%"></div></div>
+                    </div>
+                </div>
+                <!-- Lugares -->
+                <div class="mode-item">
+                    <div class="mi-icon">🗺️</div>
+                    <div class="mi-info">
+                        <div class="mi-name">Lugares</div>
+                        <div class="mi-sub">Pack 1 · 1/10</div>
+                        <div class="mi-prog"><div class="mi-fill" style="width:10%"></div></div>
+                    </div>
+                </div>
+                <!-- Medicina (bloqueado) -->
+                <div class="mode-item locked">
+                    <div class="mi-icon">🏥</div>
+                    <div class="mi-info">
+                        <div class="mi-name">Medicina</div>
+                        <div class="mi-sub">🔒 Requiere 40 ★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-home"></div>
+        </div>
+
+        <!-- ── Phone 2 (center): partida en curso ── -->
+        <div class="phone hero-phone">
+            <div class="phone-status">
+                <span>9:41</span>
+                <div class="ps-icons">
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="rgba(240,239,248,.8)">
+                        <rect x="0" y="5" width="2" height="3" rx=".5"/><rect x="2.5" y="3.5" width="2" height="4.5" rx=".5"/><rect x="5" y="2" width="2" height="6" rx=".5"/><rect x="7.5" y=".5" width="2" height="7.5" rx=".5"/>
+                    </svg>
+                    <svg width="10" height="8" viewBox="0 0 12 9" fill="rgba(240,239,248,.8)">
+                        <path d="M6 1.5C8.5 1.5 10.7 2.6 12 4.3L10.5 5.8C9.6 4.5 7.9 3.5 6 3.5S2.4 4.5 1.5 5.8L0 4.3C1.3 2.6 3.5 1.5 6 1.5zM6 4.5c1.4 0 2.7.6 3.6 1.5L8.1 7.5C7.5 6.9 6.8 6.5 6 6.5S4.5 6.9 3.9 7.5L2.4 6C3.3 5.1 4.6 4.5 6 4.5zM6 7.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
+                    </svg>
+                    <svg width="16" height="8" viewBox="0 0 22 11" fill="none">
+                        <rect x="0" y="1" width="18" height="9" rx="2.5" stroke="rgba(240,239,248,.8)" stroke-width="1"/>
+                        <rect x="1.5" y="2.5" width="13" height="6" rx="1.5" fill="rgba(240,239,248,.8)"/>
+                        <path d="M19.5 3.5v4c.8-.4 1.3-1.2 1.3-2s-.5-1.6-1.3-2z" fill="rgba(240,239,248,.5)"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="phone-island"></div>
+            <div class="phone-body">
+                <div class="sg-hud">
+                    <span class="hud-chip">★ 240</span>
+                    <span class="hud-chip">⏱ 0:42</span>
+                    <span class="hud-chip">Nv. 12</span>
+                </div>
+                <span class="sg-mode-label">Diccionario · Pack 2</span>
+
+                <!-- PISTA — se muestra primero, es la entrada del juego -->
+                <div class="sg-pista-box">
+                    <span class="sg-pista-chip">Pista</span>
+                    <p class="sg-pista-text">Cuarto planeta del sistema solar, de color rojizo.</p>
+                </div>
+
+                <!-- Círculo de juego: palabra MARTE, M→A trazadas -->
+                <svg viewBox="0 0 160 160" width="130" height="130" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ring -->
+                    <circle cx="80" cy="80" r="56" stroke="rgba(139,107,255,0.15)" stroke-width="1" fill="none"/>
+                    <!-- Glow en nodos activos -->
+                    <circle cx="80" cy="24" r="19" fill="rgba(139,107,255,0.12)"/>
+                    <circle cx="133" cy="56" r="19" fill="rgba(139,107,255,0.12)"/>
+                    <!-- Trace M→A (sólido, completado) -->
+                    <line x1="80" y1="24" x2="133" y2="56" stroke="rgba(139,107,255,0.75)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Trace A→R (punteado, en progreso) -->
+                    <line x1="133" y1="56" x2="114" y2="116" stroke="rgba(139,107,255,0.4)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+                    <!-- Nodo M — completado -->
+                    <circle cx="80"  cy="24"  r="16" fill="rgba(139,107,255,0.9)"/>
+                    <text x="80" y="24" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="white" font-family="sans-serif">M</text>
+                    <!-- Nodo A — completado -->
+                    <circle cx="133" cy="56"  r="16" fill="rgba(139,107,255,0.9)"/>
+                    <text x="133" y="56" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="white" font-family="sans-serif">A</text>
+                    <!-- Nodo R — activo -->
+                    <circle cx="114" cy="116" r="16" fill="#1A1428" stroke="var(--accent)" stroke-width="2"/>
+                    <text x="114" y="116" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="rgba(169,141,255,0.95)" font-family="sans-serif">R</text>
+                    <!-- Nodo T — pendiente -->
+                    <circle cx="46"  cy="116" r="16" fill="#1A1428" stroke="rgba(139,107,255,0.4)" stroke-width="1.5"/>
+                    <text x="46"  y="116" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="rgba(169,141,255,0.6)" font-family="sans-serif">T</text>
+                    <!-- Nodo E — pendiente -->
+                    <circle cx="27"  cy="56"  r="16" fill="#1A1428" stroke="rgba(139,107,255,0.4)" stroke-width="1.5"/>
+                    <text x="27"  y="56"  text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="rgba(169,141,255,0.6)" font-family="sans-serif">E</text>
+                </svg>
+
+                <div class="sg-word">
+                    <div class="letter-box on">M</div>
+                    <div class="letter-box on">A</div>
+                    <div class="letter-box">_</div>
+                    <div class="letter-box">_</div>
+                    <div class="letter-box">_</div>
+                </div>
+            </div>
+            <div class="phone-home"></div>
+        </div>
+
+        <!-- ── Phone 3: resultado — modo Lugares ── -->
+        <div class="phone">
+            <div class="phone-status">
+                <span>9:41</span>
+                <div class="ps-icons">
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="rgba(240,239,248,.8)">
+                        <rect x="0" y="5" width="2" height="3" rx=".5"/><rect x="2.5" y="3.5" width="2" height="4.5" rx=".5"/><rect x="5" y="2" width="2" height="6" rx=".5"/><rect x="7.5" y=".5" width="2" height="7.5" rx=".5"/>
+                    </svg>
+                    <svg width="10" height="8" viewBox="0 0 12 9" fill="rgba(240,239,248,.8)">
+                        <path d="M6 1.5C8.5 1.5 10.7 2.6 12 4.3L10.5 5.8C9.6 4.5 7.9 3.5 6 3.5S2.4 4.5 1.5 5.8L0 4.3C1.3 2.6 3.5 1.5 6 1.5zM6 4.5c1.4 0 2.7.6 3.6 1.5L8.1 7.5C7.5 6.9 6.8 6.5 6 6.5S4.5 6.9 3.9 7.5L2.4 6C3.3 5.1 4.6 4.5 6 4.5zM6 7.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
+                    </svg>
+                    <svg width="16" height="8" viewBox="0 0 22 11" fill="none">
+                        <rect x="0" y="1" width="18" height="9" rx="2.5" stroke="rgba(240,239,248,.8)" stroke-width="1"/>
+                        <rect x="1.5" y="2.5" width="13" height="6" rx="1.5" fill="rgba(240,239,248,.8)"/>
+                        <path d="M19.5 3.5v4c.8-.4 1.3-1.2 1.3-2s-.5-1.6-1.3-2z" fill="rgba(240,239,248,.5)"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="phone-island"></div>
+            <div class="phone-body">
+                <div class="sv-topbar">
+                    <div class="sv-stars">⭐⭐⭐</div>
+                    <div class="sv-check">✓ ¡Correcto!</div>
+                </div>
+                <div class="sv-word">Sahara</div>
+                <div class="sv-tag">Lugares</div>
+                <div class="sv-sep"></div>
+                <div class="sv-def">
+                    Mayor desierto caliente del mundo. Abarca unos 9 millones de km² en el norte de África, desde el Atlántico hasta el mar Rojo.
+                </div>
+                <div class="sv-sep"></div>
+                <div class="sv-next">Siguiente nivel →</div>
+            </div>
+            <div class="phone-home"></div>
+        </div>
+
+    </div>
+</section>
+
+<hr class="div">
+
+
+<!-- ════════════ FEATURES ════════════ -->
+<section id="features">
+    <p class="sec-eyebrow">Por qué Traza Palabra</p>
+    <h2 class="sec-title">Aprende mientras juegas</h2>
+    <p class="sec-sub">Un juego de palabras que amplía tu vocabulario en español con cada nivel que superas.</p>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="f-icon">🧠</span>
+            <h3 class="f-title">Ejercita tu mente</h3>
+            <p class="f-desc">Traza letras para descubrir la palabra oculta. Un reto mental que mejora tu vocabulario, concentración y agilidad mental con cada nivel.</p>
+        </div>
+        <div class="feature-card">
+            <span class="f-icon">📚</span>
+            <h3 class="f-title">Nuevas palabras cada día</h3>
+            <p class="f-desc">Más de 48.000 palabras y definiciones en español, desde el vocabulario cotidiano hasta términos científicos, culinarios y geográficos.</p>
+        </div>
+        <div class="feature-card">
+            <span class="f-icon">🎮</span>
+            <h3 class="f-title">Miles de niveles</h3>
+            <p class="f-desc">10 modos temáticos con miles de niveles. Desbloquea nuevos contenidos al avanzar y colecciona estrellas en cada partida.</p>
+        </div>
+        <div class="feature-card">
+            <span class="f-icon">👨‍👩‍👧‍👦</span>
+            <h3 class="f-title">Para toda la familia</h3>
+            <p class="f-desc">Dificultades para todas las edades. Juega con modo trazado para mayor desafío o modo tap para los más pequeños.</p>
+        </div>
+        <div class="feature-card">
+            <span class="f-icon">📅</span>
+            <h3 class="f-title">Desafío diario</h3>
+            <p class="f-desc">Una palabra diferente cada día, una sola oportunidad. Mantén tu racha y supérate a ti mismo con cada jornada.</p>
+        </div>
+        <div class="feature-card">
+            <span class="f-icon">✨</span>
+            <h3 class="f-title">Gratis, sin trampa</h3>
+            <p class="f-desc">Descarga gratis. Desbloquea modos especiales con estrellas ganadas jugando, no con dinero real.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+
+<!-- ════════════ MODOS ════════════ -->
+<section id="modos">
+    <p class="sec-eyebrow">Contenido</p>
+    <h2 class="sec-title">10 modos de juego</h2>
+    <p class="sec-sub">Desde el vocabulario del día a día hasta los videojuegos más icónicos de la historia.</p>
+
+    <div class="modes-grid">
+        <div class="mode-card">
+            <div class="mc-icon">📖</div>
+            <div><div class="mc-name">Diccionario</div><div class="mc-count">43.000+ palabras</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">🎮</div>
+            <div><div class="mc-name">Videojuegos</div><div class="mc-count">4.200+ títulos</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">🏥</div>
+            <div><div class="mc-name">Medicina</div><div class="mc-count">330+ términos</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">🍴</div>
+            <div><div class="mc-name">Gastronomía</div><div class="mc-count">400+ palabras</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">⚗️</div>
+            <div><div class="mc-name">Ciencias</div><div class="mc-count">120+ términos</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">💻</div>
+            <div><div class="mc-name">Tecnología</div><div class="mc-count">66 términos</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">👤</div>
+            <div><div class="mc-name">Nombres</div><div class="mc-count">100+ nombres</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">🗺️</div>
+            <div><div class="mc-name">Lugares</div><div class="mc-count">72 lugares</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">📚</div>
+            <div><div class="mc-name">Literatura</div><div class="mc-count">74 términos</div></div>
+        </div>
+        <div class="mode-card">
+            <div class="mc-icon">🎨</div>
+            <div><div class="mc-name">Arte y Cultura</div><div class="mc-count">64 términos</div></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════ SOPORTE ════════════ -->
+<section id="soporte">
+    <p class="sec-eyebrow">Contacto</p>
+    <h2 class="sec-title">Soporte</h2>
+    <p class="sec-sub">¿Encontraste un error, tienes una sugerencia o necesitas ayuda? Escríbenos directamente.</p>
+
+    <div class="support-box">
+        <h3>¿Necesitas ayuda?</h3>
+        <p>Respondemos todos los mensajes. Si encontraste un bug o tienes una idea para mejorar el juego, nos encantaría escucharte.</p>
+        <a href="mailto:soporte.trazapalabra@gmail.com" class="btn-mail">
+            ✉️ &nbsp;soporte.trazapalabra@gmail.com
+        </a>
+    </div>
+</section>
+
+
+<!-- ════════════ PRIVACIDAD ════════════ -->
+<section id="privacidad">
+    <div class="priv-body">
+        <h2>Política de Privacidad</h2>
+        <p class="priv-date">Última actualización: junio de 2026</p>
+
+        <p>Esta Política de Privacidad describe cómo <strong>Traza Palabra</strong> ("la app") gestiona la información de sus usuarios. Al usar la app, aceptas los términos descritos aquí.</p>
+
+        <h3>1. Datos que recopilamos</h3>
+        <p>Traza Palabra <strong>no recopila ni almacena ningún dato personal identificable</strong>. No existe registro de usuario, no pedimos nombre, correo electrónico ni ningún otro dato de identificación personal.</p>
+        <p>El progreso del juego (niveles completados, estrellas, preferencias y configuración) se guarda <strong>únicamente en tu dispositivo</strong> mediante almacenamiento local. No se envía a ningún servidor.</p>
+
+        <h3>2. Publicidad (Google AdMob)</h3>
+        <p>La app muestra anuncios a través de <strong>Google AdMob</strong> para mantenerse gratuita. Cuando aceptas el seguimiento (App Tracking Transparency en iOS), AdMob puede recopilar:</p>
+        <ul>
+            <li>Identificador publicitario del dispositivo (IDFA)</li>
+            <li>Datos de interacción con anuncios (clics, impresiones)</li>
+            <li>Dirección IP de forma temporal para la entrega del anuncio</li>
+        </ul>
+        <p>Si rechazas el seguimiento, sigues viendo anuncios pero no personalizados. Puedes cambiar esta preferencia en cualquier momento desde <strong>Ajustes → Privacidad y seguridad → Seguimiento</strong>.</p>
+        <p>Política de privacidad de Google: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+
+        <h3>3. Permisos del dispositivo</h3>
+        <ul>
+            <li><strong>Seguimiento de publicidad (ATT):</strong> solicitamos este permiso al primer inicio para mostrar anuncios personalizados. Es opcional.</li>
+        </ul>
+        <p>No solicitamos acceso a cámara, micrófono, contactos, ubicación, ni ningún otro permiso del sistema operativo.</p>
+
+        <h3>4. Privacidad de menores</h3>
+        <p>Traza Palabra es apta para todas las edades. No recopilamos intencionalmente información de menores de 13 años. Si crees que un menor ha proporcionado datos de alguna manera, contáctanos para eliminarlo de inmediato.</p>
+
+        <h3>5. Eliminación de datos</h3>
+        <p>Como Traza Palabra no almacena ningún dato personal en servidores propios, no existe cuenta que eliminar. Todos los datos del juego (progreso, estrellas, configuración) se guardan únicamente en tu dispositivo y se eliminan automáticamente al desinstalar la app.</p>
+        <p>Para datos gestionados por Google AdMob (identificador publicitario), puedes consultar y gestionar tus preferencias directamente en: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+
+        <h3>6. Cambios en esta política</h3>
+        <p>Podemos actualizar esta política ocasionalmente. Publicaremos la versión más reciente en esta página con la fecha de actualización. Te recomendamos revisarla periódicamente.</p>
+
+        <h3>7. Contacto</h3>
+        <p>Para cualquier consulta sobre privacidad: <a href="mailto:soporte.trazapalabra@gmail.com">soporte.trazapalabra@gmail.com</a></p>
+    </div>
+</section>
+
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+    <a href="#" class="foot-logo">
+        <div class="foot-logo-mark">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                <circle cx="10" cy="3"   r="2.5" fill="white"/>
+                <circle cx="16.1" cy="6.5"  r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="16.1" cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="10"   cy="17"   r="2.5" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="3.9"  cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+        </div>
+        <span class="foot-wordmark">Traza Palabra</span>
+    </a>
+    <ul class="foot-links">
+        <li><a href="#features">Características</a></li>
+        <li><a href="#modos">Modos</a></li>
+        <li><a href="#soporte">Soporte</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="mailto:soporte.trazapalabra@gmail.com">Contacto</a></li>
+    </ul>
+    <p class="foot-copy">© 2026 Traza Palabra. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
