@@ -49,11 +49,16 @@
         }
         .nav-logo-mark {
             width: 34px; height: 34px;
-            background: linear-gradient(135deg,#A98DFF,#6B4FCC);
+            background: rgba(139,107,255,0.14);
+            border: 1px solid rgba(139,107,255,0.18);
             border-radius: 9px;
             display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
         }
-        .nav-logo-mark svg { width: 20px; height: 20px; }
+        .nav-logo-mark svg {
+            width: 24px; height: 24px;
+            display: block;
+        }
         .nav-wordmark { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
         .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
         .nav-links a {
@@ -105,9 +110,9 @@
             pointer-events: none;
         }
         .hero-icon {
-            width: 148px; height: 148px;
+            width: 180px; height: 180px;
             margin-bottom: 32px;
-            filter: drop-shadow(0 12px 40px rgba(139,107,255,.5));
+            filter: drop-shadow(0 14px 40px rgba(139,107,255,.45));
             position: relative; z-index: 1;
         }
         h1.hero-title {
@@ -498,13 +503,47 @@
 <nav>
     <a href="#" class="nav-logo">
         <div class="nav-logo-mark">
-            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-                <circle cx="10" cy="3"  r="2.5" fill="white"/>
-                <circle cx="16.1" cy="6.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="16.1" cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="10" cy="17"  r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="3.9"  cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+            <svg viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Traza Palabra">
+                <defs>
+                    <marker id="navArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M3.5 2.5L7 5L3.5 7.5" fill="none" stroke="#6FCF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </marker>
+                    <radialGradient id="navBgGlow" cx="50%" cy="45%" r="60%">
+                        <stop offset="0%" stop-color="#2b2560"/>
+                        <stop offset="55%" stop-color="#120e2e"/>
+                        <stop offset="100%" stop-color="#050310"/>
+                    </radialGradient>
+                    <radialGradient id="navNodeFill" cx="35%" cy="30%" r="75%">
+                        <stop offset="0%" stop-color="#4a4194"/>
+                        <stop offset="100%" stop-color="#332b73"/>
+                    </radialGradient>
+                </defs>
+
+                <circle cx="340" cy="340" r="230" fill="url(#navBgGlow)"/>
+
+                <g stroke="#6FCF97" stroke-width="11" stroke-linecap="round" fill="none">
+                    <path d="M413.62 163.49 L485.13 215.44" marker-end="url(#navArrow)"/>
+                    <path d="M530.63 355.48 L503.31 439.52" marker-end="url(#navArrow)"/>
+                    <path d="M384.19 526.07 L295.81 526.07" marker-end="url(#navArrow)"/>
+                    <path d="M176.69 439.52 L149.37 355.48" marker-end="url(#navArrow)"/>
+                </g>
+
+                <g font-family="'Quicksand', sans-serif" font-weight="700" fill="#ffffff">
+                    <circle cx="340" cy="110" r="78" fill="url(#navNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="340" y="110" text-anchor="middle" dominant-baseline="central" font-size="70">T</text>
+
+                    <circle cx="558.75" cy="268.93" r="78" fill="url(#navNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="558.75" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">R</text>
+
+                    <circle cx="475.19" cy="526.07" r="78" fill="url(#navNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="475.19" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+
+                    <circle cx="204.81" cy="526.07" r="78" fill="url(#navNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="204.81" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">Z</text>
+
+                    <circle cx="121.25" cy="268.93" r="78" fill="url(#navNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="121.25" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+                </g>
             </svg>
         </div>
         <span class="nav-wordmark">Traza Palabra</span>
@@ -545,46 +584,47 @@
       Bounding box con r_node=13: top=19, bottom=128, left=17, right=131
       Centro visual: horizontal=74, vertical=(19+128)/2=73.5 ≈ centrado en 148px.
     -->
-    <svg class="hero-icon" viewBox="0 0 148 148" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hero-icon" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Traza Palabra">
         <defs>
-            <linearGradient id="ibg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%"   stop-color="#1C1530"/>
-                <stop offset="100%" stop-color="#0E0C18"/>
-            </linearGradient>
-            <linearGradient id="iacc" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%"   stop-color="#B89FFF"/>
-                <stop offset="100%" stop-color="#6B4FCC"/>
-            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M3.5 2.5L7 5L3.5 7.5" fill="none" stroke="#6FCF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#2b2560"/>
+                <stop offset="55%" stop-color="#120e2e"/>
+                <stop offset="100%" stop-color="#050310"/>
+            </radialGradient>
+            <radialGradient id="nodeFill" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#4a4194"/>
+                <stop offset="100%" stop-color="#332b73"/>
+            </radialGradient>
         </defs>
-        <!-- Background -->
-        <rect width="148" height="148" rx="34" fill="url(#ibg)"/>
-        <!-- Ring centered at (74,78) -->
-        <circle cx="74" cy="78" r="46" stroke="rgba(139,107,255,0.22)" stroke-width="1.5" fill="none"/>
-        <!-- Trace path: T→R→A→Z→A→T -->
-        <polyline
-            points="74,32 118,64 101,115 47,115 30,64 74,32"
-            stroke="url(#iacc)" stroke-width="2.5" fill="none"
-            stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-        <!-- T — highlighted, top -->
-        <circle cx="74"  cy="32"  r="13" fill="url(#iacc)"/>
-        <text x="74"  y="32"  text-anchor="middle" dominant-baseline="central"
-              font-size="12" font-weight="900" fill="white" font-family="-apple-system,sans-serif">T</text>
-        <!-- R — top-right -->
-        <circle cx="118" cy="64"  r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
-        <text x="118" y="64"  text-anchor="middle" dominant-baseline="central"
-              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">R</text>
-        <!-- A — bottom-right -->
-        <circle cx="101" cy="115" r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
-        <text x="101" y="115" text-anchor="middle" dominant-baseline="central"
-              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">A</text>
-        <!-- Z — bottom-left -->
-        <circle cx="47"  cy="115" r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
-        <text x="47"  y="115" text-anchor="middle" dominant-baseline="central"
-              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">Z</text>
-        <!-- A — top-left -->
-        <circle cx="30"  cy="64"  r="13" fill="#1E1830" stroke="rgba(139,107,255,0.6)" stroke-width="1.5"/>
-        <text x="30"  y="64"  text-anchor="middle" dominant-baseline="central"
-              font-size="12" font-weight="900" fill="rgba(169,141,255,0.9)" font-family="-apple-system,sans-serif">A</text>
+
+        <circle cx="340" cy="340" r="230" fill="url(#bgGlow)"/>
+
+        <g stroke="#6FCF97" stroke-width="11" stroke-linecap="round" fill="none">
+            <path d="M413.62 163.49 L485.13 215.44" marker-end="url(#arrow)"/>
+            <path d="M530.63 355.48 L503.31 439.52" marker-end="url(#arrow)"/>
+            <path d="M384.19 526.07 L295.81 526.07" marker-end="url(#arrow)"/>
+            <path d="M176.69 439.52 L149.37 355.48" marker-end="url(#arrow)"/>
+        </g>
+
+        <g font-family="'Quicksand', sans-serif" font-weight="700" fill="#ffffff">
+            <circle cx="340" cy="110" r="78" fill="url(#nodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+            <text x="340" y="110" text-anchor="middle" dominant-baseline="central" font-size="70">T</text>
+
+            <circle cx="558.75" cy="268.93" r="78" fill="url(#nodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+            <text x="558.75" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">R</text>
+
+            <circle cx="475.19" cy="526.07" r="78" fill="url(#nodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+            <text x="475.19" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+
+            <circle cx="204.81" cy="526.07" r="78" fill="url(#nodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+            <text x="204.81" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">Z</text>
+
+            <circle cx="121.25" cy="268.93" r="78" fill="url(#nodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+            <text x="121.25" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+        </g>
     </svg>
 
     <h1 class="hero-title">Traza Palabra</h1>
