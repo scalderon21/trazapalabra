@@ -469,13 +469,13 @@
             text-decoration: none; color: var(--white);
         }
         .foot-logo-mark {
-            width: 32px; height: 32px;
+            width: 34px; height: 34px;
             background: linear-gradient(135deg,#A98DFF,#6B4FCC);
             border-radius: 9px;
             display: flex; align-items: center; justify-content: center;
         }
-        .foot-logo-mark svg { width: 18px; height: 18px; }
-        .foot-wordmark { font-size: 15px; font-weight: 800; }
+        .foot-logo-mark svg { width: 20px; height: 20px; }
+        .foot-wordmark { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
         .foot-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; justify-content: center; }
         .foot-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
         .foot-links a:hover { color: var(--white); }
@@ -991,18 +991,52 @@
 
 <!-- ════════════ FOOTER ════════════ -->
 <footer>
-    <a href="#" class="foot-logo">
-        <div class="foot-logo-mark">
-            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-                <circle cx="10" cy="3"   r="2.5" fill="white"/>
-                <circle cx="16.1" cy="6.5"  r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="16.1" cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="10"   cy="17"   r="2.5" fill="rgba(255,255,255,0.6)"/>
-                <circle cx="3.9"  cy="13.5" r="2.5" fill="rgba(255,255,255,0.6)"/>
+    <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">
+            <svg viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Traza Palabra">
+                <defs>
+                    <marker id="footerArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M3.5 2.5L7 5L3.5 7.5" fill="none" stroke="#6FCF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </marker>
+                    <radialGradient id="footerBgGlow" cx="50%" cy="45%" r="60%">
+                        <stop offset="0%" stop-color="#2b2560"/>
+                        <stop offset="55%" stop-color="#120e2e"/>
+                        <stop offset="100%" stop-color="#050310"/>
+                    </radialGradient>
+                    <radialGradient id="footerNodeFill" cx="35%" cy="30%" r="75%">
+                        <stop offset="0%" stop-color="#4a4194"/>
+                        <stop offset="100%" stop-color="#332b73"/>
+                    </radialGradient>
+                </defs>
+
+                <circle cx="340" cy="340" r="230" fill="url(#footerBgGlow)"/>
+
+                <g stroke="#6FCF97" stroke-width="11" stroke-linecap="round" fill="none">
+                    <path d="M413.62 163.49 L485.13 215.44" marker-end="url(#footerArrow)"/>
+                    <path d="M530.63 355.48 L503.31 439.52" marker-end="url(#footerArrow)"/>
+                    <path d="M384.19 526.07 L295.81 526.07" marker-end="url(#footerArrow)"/>
+                    <path d="M176.69 439.52 L149.37 355.48" marker-end="url(#footerArrow)"/>
+                </g>
+
+                <g font-family="'Quicksand', sans-serif" font-weight="700" fill="#ffffff">
+                    <circle cx="340" cy="110" r="78" fill="url(#footerNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="340" y="110" text-anchor="middle" dominant-baseline="central" font-size="70">T</text>
+
+                    <circle cx="558.75" cy="268.93" r="78" fill="url(#footerNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="558.75" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">R</text>
+
+                    <circle cx="475.19" cy="526.07" r="78" fill="url(#footerNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="475.19" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+
+                    <circle cx="204.81" cy="526.07" r="78" fill="url(#footerNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="204.81" y="526.07" text-anchor="middle" dominant-baseline="central" font-size="70">Z</text>
+
+                    <circle cx="121.25" cy="268.93" r="78" fill="url(#footerNodeFill)" stroke="#8b7fe0" stroke-width="5"/>
+                    <text x="121.25" y="268.93" text-anchor="middle" dominant-baseline="central" font-size="70">A</text>
+                </g>
             </svg>
         </div>
-        <span class="foot-wordmark">Traza Palabra</span>
+        <span class="nav-wordmark">Traza Palabra</span>
     </a>
     <ul class="foot-links">
         <li><a href="#features">Características</a></li>
